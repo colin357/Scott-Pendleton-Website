@@ -8,135 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --navy:#13284c;
-    --blue:#1565e0;
-    --ink:#1e2430;
-    --muted:#5d6574;
-    --rule:#dcdfe5;
-    --paper:#faf8f4;
-    --max:1120px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
-  a{color:var(--blue)}
-  h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .6em;color:var(--navy)}
-  h1{font-size:clamp(2.6rem,6vw,4.4rem);color:#fff;letter-spacing:-.01em}
-  h2{font-size:clamp(1.9rem,3.4vw,2.5rem);letter-spacing:-.005em}
-  h3{font-size:1.2rem}
-  p{margin:0 0 1em}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  .btn{display:inline-block;padding:13px 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:.95rem;border:1.5px solid transparent;transition:background .15s,border-color .15s}
-  .btn-solid{background:var(--blue);color:#fff}
-  .btn-solid:hover{background:#0f53bd}
-  .btn-line{border-color:currentColor;color:#fff}
-  .btn-line:hover{background:rgba(255,255,255,.1)}
-  .btn-navy{background:var(--navy);color:#fff}
-  .btn-navy:hover{background:#0c1c38}
-
-  /* Header */
-  header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--rule)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .brand{text-decoration:none;color:var(--navy);font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;font-weight:600}
-  .brand small{font-family:"Public Sans",sans-serif;font-weight:400;font-size:.85rem;color:var(--muted);margin-left:10px}
-  .nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;align-items:center}
-  .nav ul a{color:var(--ink);text-decoration:none;font-size:.95rem}
-  .nav ul a:hover{color:var(--blue)}
-  .nav ul .btn{color:#fff;padding:9px 18px}
-  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy);cursor:pointer}
-
-  /* Hero photo: "Tampa Skyline from Ballast Point Park" (Trevorrrrvalent, CC BY 4.0).
-     A local copy at assets/tampa-hero.jpg sits on top and wins if present;
-     otherwise the Wikimedia copy underneath shows. */
-  .hero{display:flex;align-items:flex-end;min-height:min(82vh,760px);color:#fff;
-    background:linear-gradient(90deg,rgba(10,20,42,.82) 0%,rgba(10,20,42,.55) 45%,rgba(10,20,42,.1) 75%),
-      url("assets/tampa-hero.jpg") center 55% / cover no-repeat,
-      #1d2a55 url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg/1920px-Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg") center 55% / cover no-repeat}
-  .hero > .wrap{width:100%}
-  .hero-text{padding:120px 0 88px;max-width:600px}
-  .hero .who{font-size:1rem;color:#d3d9e8;margin-bottom:18px}
-  .hero .lede{font-size:1.15rem;color:#eef1f7;margin-bottom:30px;max-width:520px}
-  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
-
-  section{padding:100px 0}
-  .paper{background:var(--paper)}
-
-  /* About */
-  .about{display:grid;grid-template-columns:400px 1fr;gap:72px;align-items:start}
-  .about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
-  .about p{color:#394150}
-  dl.facts{display:grid;grid-template-columns:150px 1fr;margin:32px 0 0;border-top:1px solid var(--rule)}
-  dl.facts dt,dl.facts dd{padding:12px 0;border-bottom:1px solid var(--rule);margin:0}
-  dl.facts dt{color:var(--muted);font-size:.9rem}
-
-  /* Loans */
-  .split{display:grid;grid-template-columns:1fr 1.6fr;gap:72px}
-  .split .intro p{color:var(--muted)}
-  .loans{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-  .loans li{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--rule)}
-  .loans strong{font-weight:600;color:var(--navy)}
-  .loans span{color:var(--muted)}
-
-  /* Who */
-  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
-  .who-grid > div{padding:0 36px;border-left:1px solid var(--rule)}
-  .who-grid > div:first-child{padding-left:0;border-left:0}
-  .who-grid p{color:var(--muted)}
-  .who-grid a{font-weight:600;text-decoration:none}
-  .who-grid a:hover{text-decoration:underline}
-
-  /* Careers */
-  .careers{background:var(--navy);color:#cfd6e4}
-  .careers h2{color:#fff}
-  .careers p{color:#cfd6e4}
-  .careers ul{margin:0 0 28px;padding-left:20px}
-  .careers li{margin-bottom:8px}
-  .careers li strong{color:#fff;font-weight:600}
-
-  /* Contact */
-  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:72px}
-  .contact dl.facts{margin-top:8px}
-  .contact a{color:var(--ink)}
-  form{display:grid;gap:16px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  label{font-size:.88rem;font-weight:600;color:var(--navy);display:grid;gap:6px}
-  input,select,textarea{font:inherit;font-size:1rem;padding:11px 12px;border:1px solid #c7ccd5;border-radius:4px;background:#fff;color:var(--ink);width:100%}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
-  textarea{min-height:120px;resize:vertical}
-  form button{border:0;cursor:pointer;justify-self:start;font:inherit;font-weight:600}
-  .note{font-size:.82rem;color:var(--muted);margin:0}
-
-  footer{background:#0d1d38;color:#a7b2c6;padding:56px 0 40px;font-size:.88rem}
-  footer a{color:#dbe2ee}
-  .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:24px}
-  .foot strong{color:#fff}
-  .legal{font-size:.78rem;color:#8a96ad}
-  .legal p{margin-bottom:.7em}
-
-  @media (max-width:960px){
-    .about,.split,.contact{grid-template-columns:1fr;gap:40px}
-    .about img{max-width:420px}
-    .loans li{grid-template-columns:1fr;gap:4px}
-    .who-grid{grid-template-columns:1fr;gap:32px}
-    .who-grid > div{padding:0;border-left:0}
-  }
-  @media (max-width:760px){
-    body{font-size:16px}
-    .wrap{padding:0 16px}
-    .brand small{display:none}
-    .nav ul{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--rule);flex-direction:column;align-items:flex-start;padding:16px 16px 24px;gap:16px}
-    .nav ul.open{display:flex}
-    .menu-toggle{display:block}
-    .hero{min-height:560px;background:linear-gradient(180deg,rgba(10,20,42,.25) 0%,rgba(10,20,42,.85) 70%),url("assets/tampa-hero.jpg") 60% center / cover no-repeat,#1d2a55 url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg/1280px-Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg") 60% center / cover no-repeat}
-    .hero-text{padding:96px 0 48px}
-    section{padding:72px 0}
-    .row{grid-template-columns:1fr}
-    dl.facts{grid-template-columns:110px 1fr}
-  }
-</style>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
@@ -145,9 +17,11 @@
     <a class="brand" href="#top">Scott Pendleton<small>Stockton Mortgage</small></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
     <ul id="menu">
-      <li><a href="#about">About</a></li>
       <li><a href="#loans">Loans</a></li>
-      <li><a href="#careers">Careers</a></li>
+      <li><a href="va-loans.html">VA Loans</a></li>
+      <li><a href="non-qm-loans.html">Non-QM</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="btn btn-solid" href="https://myhome.stockton.com/homehub/signup/scott.pendleton@stockton.com" target="_blank" rel="noopener">Apply</a></li>
     </ul>
@@ -194,14 +68,15 @@
       <div class="intro">
         <h2>Loan programs</h2>
         <p>A broad menu means the financing fits your situation, not the other way around. If you're not sure where you land, <a href="#contact">call or send a note</a> and we'll sort it out together.</p>
+        <img class="side-photo" src="assets/photos/florida-home.jpg" alt="" loading="lazy">
       </div>
       <ul class="loans">
-        <li><strong>Conventional, FHA &amp; VA</strong><span>For first-time buyers, move-up buyers, and the veterans and service members who've earned their benefits.</span></li>
+        <li><strong>Conventional, FHA &amp; <a href="va-loans.html">VA</a></strong><span>For first-time buyers, move-up buyers, and the veterans and service members who've earned their benefits. <a href="va-loans.html">More on VA loans</a></span></li>
         <li><strong>Construction-to-permanent</strong><span>One loan that covers the build and converts to your permanent mortgage.</span></li>
         <li><strong>Renovation &amp; rehab</strong><span>Finance the purchase and the improvements together, or update the home you already have.</span></li>
         <li><strong>Jumbo &amp; non-conforming</strong><span>For higher-priced homes and scenarios outside standard guidelines.</span></li>
-        <li><strong>Bank statement &amp; alt-doc</strong><span>For self-employed borrowers whose tax returns don't tell the whole story.</span></li>
-        <li><strong>DSCR &amp; investment property</strong><span>Qualify on the property's rental income and keep building your portfolio.</span></li>
+        <li><strong>Bank statement &amp; alt-doc</strong><span>For self-employed borrowers whose tax returns don't tell the whole story. <a href="non-qm-loans.html">More on Non-QM loans</a></span></li>
+        <li><strong>DSCR &amp; investment property</strong><span>Qualify on the property's rental income and keep building your portfolio. <a href="non-qm-loans.html#dscr">How DSCR works</a></span></li>
         <li><strong>Specialty programs</strong><span>A wide range of other options for situations that need a different approach.</span></li>
       </ul>
     </div>
@@ -209,6 +84,7 @@
 
   <section>
     <div class="wrap">
+      <img class="wide-photo" src="assets/photos/meeting.jpg" alt="" loading="lazy" style="object-position:center 45%">
       <h2>How I can help</h2>
       <div class="who-grid">
         <div>
@@ -230,6 +106,37 @@
     </div>
   </section>
 
+  <section id="calculator" class="paper">
+    <div class="wrap calc">
+      <div>
+        <h2>Estimate your payment</h2>
+        <p style="color:var(--muted)">Plug in a price and see roughly what a monthly payment could look like. The numbers below are examples, not a quote.</p>
+        <form id="calc" class="calc-form" onsubmit="return false">
+          <label class="full">Home price<input name="price" inputmode="decimal" value="400000"></label>
+          <label>Down payment (%)<input name="down" inputmode="decimal" value="10"></label>
+          <label>Interest rate (%)<input name="rate" inputmode="decimal" value="6.5"></label>
+          <label>Loan term
+            <select name="term"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select>
+          </label>
+          <label>Property taxes (per year)<input name="taxes" inputmode="decimal" value="6000"></label>
+          <label class="full">Homeowners insurance (per year)<input name="insurance" inputmode="decimal" value="3600"></label>
+        </form>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div style="color:var(--muted)">Estimated monthly payment</div>
+        <div class="big" id="c-total">$0</div>
+        <dl>
+          <dt>Principal &amp; interest</dt><dd id="c-pi">$0</dd>
+          <dt>Property taxes</dt><dd id="c-tax">$0</dd>
+          <dt>Homeowners insurance</dt><dd id="c-ins">$0</dd>
+          <dt>Loan amount</dt><dd id="c-loan">$0</dd>
+          <dt>Down payment</dt><dd id="c-down">$0</dd>
+        </dl>
+        <p class="note" style="margin-top:16px">This is only an estimate, not a commitment to lend. It leaves out mortgage insurance, HOA dues and flood insurance, which may apply. Interest rates change often, and your actual rate, payment and costs may vary. Talk with Scott's team for numbers based on your situation.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="careers" class="careers">
     <div class="wrap split">
       <div>
@@ -244,6 +151,44 @@
           <li><strong>Pricing and products</strong> that let you say yes more often</li>
         </ul>
         <a class="btn btn-solid" href="mailto:scott.pendleton@stockton.com?subject=Career%20conversation">Start a confidential conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="paper">
+    <div class="wrap split">
+      <div class="intro">
+        <h2>Common questions</h2>
+        <p>Quick answers to what people ask most. Every situation is different, so <a href="#contact">reach out</a> if yours isn't covered here.</p>
+      </div>
+      <div class="faq">
+        <details><summary>How much do I need for a down payment?</summary><div>
+          <p>It depends on the loan. Eligible veterans and service members can often buy with no down payment using a <a href="va-loans.html">VA loan</a>. FHA loans allow as little as 3.5% down for qualified borrowers, and some conventional programs allow 3% down for qualifying buyers. Jumbo and <a href="non-qm-loans.html">Non-QM</a> loans usually call for more.</p>
+        </div></details>
+        <details><summary>What credit score do I need?</summary><div>
+          <p>There isn't one number for everyone. Each program has its own guidelines, and your score is weighed alongside your income, assets and debts. If your credit needs work, we can talk through what would help before you apply.</p>
+        </div></details>
+        <details><summary>Should I get pre-approved before I start looking?</summary><div>
+          <p>Yes. A pre-approval tells you what price range makes sense and shows sellers and agents that you're ready to buy. In a competitive market it can make the difference in getting an offer accepted.</p>
+        </div></details>
+        <details><summary>What documents will I need?</summary><div>
+          <p>Usually recent pay stubs, W-2s or tax returns, bank statements, and a photo ID. If you're self-employed, a <a href="non-qm-loans.html">bank statement program</a> may let you qualify using deposits instead of tax returns. We'll give you a list for your specific loan.</p>
+        </div></details>
+        <details><summary>How long does it take to close?</summary><div>
+          <p>Many purchase loans close in about 30 to 45 days, though timing depends on the loan type, appraisal, and how quickly documents come in. Construction and renovation loans follow their own schedules. We'll set expectations up front and keep you posted along the way.</p>
+        </div></details>
+        <details><summary>Can I buy a rental property without using my personal income?</summary><div>
+          <p>Often, yes. A <a href="non-qm-loans.html#dscr">DSCR loan</a> qualifies you based on the property's rental income compared with its monthly payment, rather than your personal income.</p>
+        </div></details>
+        <details><summary>Can I build a home with one loan?</summary><div>
+          <p>Yes. A construction-to-permanent loan covers the build and then converts to your long-term mortgage, so you close once instead of twice.</p>
+        </div></details>
+        <details><summary>Do you lend outside Florida?</summary><div>
+          <p>Scott is licensed in Alabama, Florida, Georgia, Indiana, Louisiana and Tennessee.</p>
+        </div></details>
+        <details><summary>I'm a loan officer. Is a conversation about joining confidential?</summary><div>
+          <p>Yes. Reach out by phone or email and the conversation stays between us. <a href="#careers">Here's what we offer.</a></p>
+        </div></details>
       </div>
     </div>
   </section>
@@ -288,6 +233,7 @@
     <div class="foot">
       <div><strong>Scott Pendleton</strong><br>SVP, Market Leader, Stockton Mortgage<br>NMLS #336799</div>
       <div>300 East Bay Dr., 2nd Floor, Office 218<br>Largo, FL 33770<br><a href="tel:+17276863346">(727) 686-3346</a></div>
+      <div><a href="index.html">Home</a><br><a href="va-loans.html">VA loans</a><br><a href="non-qm-loans.html">Non-QM loans</a></div>
       <div><a href="https://stockton.com/staff/scott-pendleton/" target="_blank" rel="noopener">Stockton Mortgage profile</a><br>Equal Housing Lender</div>
     </div>
     <div class="legal">
@@ -300,16 +246,6 @@
   </div>
 </footer>
 
-<script>
-  const t=document.querySelector('.menu-toggle'),m=document.getElementById('menu');
-  t.addEventListener('click',()=>{const o=m.classList.toggle('open');t.setAttribute('aria-expanded',o)});
-  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');t.setAttribute('aria-expanded',false)}));
-  document.getElementById('yr').textContent=new Date().getFullYear();
-  document.getElementById('contact-form').addEventListener('submit',e=>{
-    e.preventDefault();const f=new FormData(e.target);
-    const body=`Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nReaching out as: ${f.get('type')}\n\n${f.get('message')}`;
-    location.href=`mailto:scott.pendleton@stockton.com?subject=${encodeURIComponent('Website inquiry from '+f.get('name'))}&body=${encodeURIComponent(body)}`;
-  });
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

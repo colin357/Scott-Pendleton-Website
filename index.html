@@ -48,10 +48,13 @@
   .nav ul .btn{color:#fff;padding:9px 18px}
   .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy);cursor:pointer}
 
-  /* Hero: photo lives at assets/tampa-hero.jpg (navy shows until it's added) */
+  /* Hero photo: "Tampa Skyline from Ballast Point Park" (Trevorrrrvalent, CC BY 4.0).
+     A local copy at assets/tampa-hero.jpg sits on top and wins if present;
+     otherwise the Wikimedia copy underneath shows. */
   .hero{display:flex;align-items:flex-end;min-height:min(82vh,760px);color:#fff;
     background:linear-gradient(90deg,rgba(10,20,42,.82) 0%,rgba(10,20,42,.55) 45%,rgba(10,20,42,.1) 75%),
-      #1d2a55 url("assets/tampa-hero.jpg") center / cover no-repeat}
+      url("assets/tampa-hero.jpg") center 55% / cover no-repeat,
+      #1d2a55 url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg/1920px-Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg") center 55% / cover no-repeat}
   .hero > .wrap{width:100%}
   .hero-text{padding:120px 0 88px;max-width:600px}
   .hero .who{font-size:1rem;color:#d3d9e8;margin-bottom:18px}
@@ -127,7 +130,7 @@
     .nav ul{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--rule);flex-direction:column;align-items:flex-start;padding:16px 16px 24px;gap:16px}
     .nav ul.open{display:flex}
     .menu-toggle{display:block}
-    .hero{min-height:560px;background:linear-gradient(180deg,rgba(10,20,42,.25) 0%,rgba(10,20,42,.85) 70%),#1d2a55 url("assets/tampa-hero.jpg") 60% center / cover no-repeat}
+    .hero{min-height:560px;background:linear-gradient(180deg,rgba(10,20,42,.25) 0%,rgba(10,20,42,.85) 70%),url("assets/tampa-hero.jpg") 60% center / cover no-repeat,#1d2a55 url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg/1280px-Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg") 60% center / cover no-repeat}
     .hero-text{padding:96px 0 48px}
     section{padding:72px 0}
     .row{grid-template-columns:1fr}
@@ -290,6 +293,7 @@
     <div class="legal">
       <p>Stockton Mortgage Corporation NMLS #8259, 88 C. Michael Davenport Blvd, Frankfort, KY 40601. <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noopener">NMLS Consumer Access</a> · <a href="https://stockton.com/licensing/" target="_blank" rel="noopener">Licensing</a> · <a href="https://stockton.com/privacy-pages/" target="_blank" rel="noopener">Privacy</a> · <a href="https://stockton.com/terms-of-use/" target="_blank" rel="noopener">Terms of Use</a></p>
       <p>Equal Housing Lender. This is not a commitment to lend. All loans are subject to credit approval, underwriting guidelines and program availability. Programs, rates, terms and conditions are subject to change without notice. For refinance transactions, be aware that by refinancing your existing loan, your total finance charges may be higher over the life of the loan.</p>
+      <p>Header photo: <a href="https://commons.wikimedia.org/wiki/File:Tampa_Skyline_from_Ballast_Point_Park_April_2024.jpg" target="_blank" rel="noopener">Tampa Skyline from Ballast Point Park</a> by Trevorrrrvalent, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <p>This website is not intended for California residents. "Stockton" is not intended for Vermont residents.</p>
       <p>&copy; <span id="yr">2026</span> Stockton Mortgage Corporation</p>
     </div>

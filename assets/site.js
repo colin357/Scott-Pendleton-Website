@@ -22,7 +22,7 @@ if (form) {
   form.addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(form);
-    const body = `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nReaching out as: ${f.get('type')}\n\n${f.get('message')}`;
+    const body = `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nInterested in: ${f.get('type')}\n\n${f.get('message')}`;
     location.href = `mailto:scott.pendleton@stockton.com?subject=${encodeURIComponent('Website inquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
   });
 }

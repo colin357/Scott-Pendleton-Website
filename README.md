@@ -3,7 +3,7 @@
 Static site for Scott Pendleton, SVP & Market Leader at Stockton Mortgage (NMLS #336799). No build step: open `index.html` or deploy the folder to any static host.
 
 ## Pages
-- `index.html` – home: about, loan programs, payment calculator, careers, FAQ, contact
+- `index.html` – home: about, loan programs, who we help, payment calculator, how it works, FAQ, contact
 - `va-loans.html` – VA home loans
 - `non-qm-loans.html` – Non-QM: bank statement, DSCR, jumbo/non-conforming
 

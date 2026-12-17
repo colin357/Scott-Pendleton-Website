@@ -203,8 +203,8 @@
 
   /* Inner-page hero photos */
   .hero.hero-sm{--shade:linear-gradient(90deg,rgba(10,20,42,.85) 0%,rgba(10,20,42,.6) 50%,rgba(10,20,42,.25) 100%)}
-  .hero.hero-va{background:var(--shade),#1d2a55 url("photos/va-family.jpg") center 35% / cover no-repeat}
-  .hero.hero-nonqm{background:var(--shade),#1d2a55 url("photos/self-employed.jpg") center 35% / cover no-repeat}
+  .hero.hero-va{background:var(--shade),#1d2a55 url("photos/florida-home.jpg") center 35% / cover no-repeat}
+  .hero.hero-nonqm{background:var(--shade),#1d2a55 url("photos/rental-homes.jpg") center 35% / cover no-repeat}
   @media (max-width:760px){
     .hero.hero-sm{--shade:linear-gradient(180deg,rgba(10,20,42,.72) 0%,rgba(10,20,42,.88) 100%)}
   }
